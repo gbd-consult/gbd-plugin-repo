@@ -1,9 +1,9 @@
 # GBD QGIS-Plugins :/qgis-plugins-de
 
-Hier finden Sie die Handbücher zu den GBD Plugins für QGIS.
+Hier finden Sie die veröffentlichten Handbücher zu den GBD Plugins für QGIS. Die Quellen werden in den jeweiligen Plugin-Repositories unter `docs/` gepflegt.
 
-| Plugin | Sprache |
-| --- | --- |
-| [GeoServices](/qgis-geoservices-de) | Deutsch |
+%toc depth=1
+    /qgis-geoservices-*
+%end
 
-## :/qgis-geoservices-de
+## :/qgis-geoservices-*

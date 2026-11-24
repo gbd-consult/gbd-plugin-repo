@@ -1,81 +1,68 @@
 # Documentation
 
-The **Dokumentation** menu opens the standalone Dog handbooks at `/doc/`.
-Install the repository requirements, then run from the repository root:
+Handbooks are maintained and versioned in the corresponding plugin repository,
+not in this repository or its Docker image. This directory contains only the
+shared Dog builder, theme and catalogue.
 
-```sh
-python3 doc/doc.py build    # Build into doc/html/doc
-python3 doc/doc.py server   # Live preview: http://localhost:5500/doc/
-```
-
-Docker builds the handbooks automatically. Generated HTML is ignored by Git.
-`DOCUMENTATION_PATH` overrides the build directory; `DOCUMENTATION_URL`
-optionally redirects the menu to an external documentation site.
-
-## Structure
-
-The books follow WebSuite's `konfigurator-de` naming convention:
+## Plugin convention
 
 ```text
-books/
-  index.doc.md
-  qgis-plugins-de/index.doc.md
-  qgis-geoservices-de/
-    index.doc.md
-    qgis-geoservices-images/01-karten.png
-  qfield-plugins-de/index.doc.md
-  qfield-geoservices-de/index.doc.md
+<plugin-repository>/
+  docs/
+    handbuch/
+      qgis-geoservices-de/
+        index.doc.md
+        qgis-geoservices-images/01-karten.png
+    examples/                 # Optional configuration and examples
 ```
 
-Each handbook uses `<platform>-<plugin>-<language>` as its directory and root
-section ID (SID). Both current handbooks are German (`-de`).
+Use `<platform>-<plugin>-<language>` for the book directory and root SID, e.g.
+`# GeoServices :/qgis-geoservices-de` or `:/qfield-geoservices-de`. Translations
+have separate books (`-de`, `-en`). Add chapters with `## Installation :start`;
+use `::` on headings that stay inside a chapter.
 
-## Add a handbook
+Images use numbered lowercase ASCII names, descriptive alt text and absolute
+asset references, e.g. `![Kartenansicht](/qgis-geoservices-images/01-karten.png){border=4}`.
+Dog publishes images by filename, so different images need globally distinct
+names. Reuse identical images across translations and optimize large images.
 
-1. Create `books/<platform>-<plugin>-<language>/index.doc.md`:
+## Build outside Docker
 
-   ```markdown
-   # Pluginname :/qgis-pluginname-de
+Check out the plugin repositories alongside this repository. Install the build
+requirements in a virtual environment and supply their handbook directories:
 
-   Describe the plugin here.
+```sh
+pip install -r requirements-docs.txt
+PLUGIN_DOCS_PATHS="/path/to/qgis-plugin/docs/handbuch:/path/to/qfield-plugin/docs/handbuch" \
+  python3 doc/doc.py build
+```
 
-   ## Installation :installation
+On Linux and macOS, separate paths with `:` (`;` on Windows). The output is
+`doc/html/doc/`, ignored by Git. Use `server` instead of `build` for live preview
+at `http://localhost:5500/doc/`. Rebuild after changing a plugin's handbook;
+pin plugin checkouts to the desired release when publishing.
 
-   Installation steps.
+The shared catalogue registers GeoServices books by platform and language.
+For another plugin, add its SID pattern to the platform's index in `books/`,
+both in `%toc depth=1` and as `## :/<platform>-<plugin>-*`. No handbook text or
+images need to be copied into this repository. Without external sources, the
+catalogue builds without plugin handbooks.
 
-   ### Voraussetzungen ::
+## Publish
 
-   This heading stays within the installation chapter.
-   ```
+The application image contains neither documentation sources nor HTML nor
+Dog's Python dependencies. Build and publish the HTML separately before
+starting the application. The default Compose file mounts `./doc/html/doc`
+read-only at `/documentation` and sets `DOCUMENTATION_PATH` accordingly.
+For an existing deployment, add that mount and environment setting to its
+Compose configuration while preserving its plugin-data volume.
 
-2. Add its link and language to the appropriate `qgis-plugins-de` or
-   `qfield-plugins-de` index, then embed it with `## :/qgis-pluginname-de`.
-   Add a home-page table entry in `books/index.doc.md` if needed.
-3. Put images in `<platform>-<plugin>-images/`, using numbered lowercase ASCII
-   filenames and descriptive alt text:
+Alternatively, host the HTML using a web server and set `DOCUMENTATION_URL` to
+that site's URL. A documentation update requires publishing the HTML, not
+rebuilding the application image. Keep the previous HTML release until the new
+one has been verified so a failed build does not replace the published site.
 
-   ```markdown
-   ![Kartenansicht des Plugins](/qgis-pluginname-images/01-karten.png){border=4}
-   ```
-
-   Optimize large images; PNG, SVG and WebP are supported. Dog publishes images
-   by filename into `_static`, so different images need globally distinct names.
-4. Build and check links, images, navigation and search. The handbook URL is
-   `/doc/qgis-pluginname-de/index.html`.
-
-For translations, create a separate book with a suffix such as `-en`, translate
-its text and update its SID and chapter links. Register it under the platform
-group with its language. Reuse identical images; give translated screenshots
-distinct filenames such as `01-maps-en.png`. Publish only existing translations.
-
-## Theme and publishing
-
-- `options.json`: build paths, branding and `fileSplitLevel` (keep `{"/": 3}`).
-- `theme/`: standalone layout, sidebar, search and styles.
-- `vendor/`: bundled Dog and Jump documentation tools.
-
-Commit Markdown, images, theme and build configuration. Keep generated HTML,
-caches and local plugin data out of Git. Plugin ZIP uploads and handbooks are
-maintained separately.
+`options.json` configures branding and build paths; `theme/` contains the
+standalone layout. Keep `fileSplitLevel` at `{"/": 3}`.
 
 [Dog syntax reference](https://docs.gbd-websuite.de/stable/dev-en/documentation/dog/index.html)

@@ -1121,7 +1121,7 @@ code.configref_label_changed {
   main {
     margin-left: 0;
     padding: 2rem;
-    max-width: 100rem;
+    max-width: none;
   }
 
   body.sidebar_open main {

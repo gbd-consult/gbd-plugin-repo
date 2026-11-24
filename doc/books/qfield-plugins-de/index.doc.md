@@ -1,9 +1,9 @@
 # GBD QField-Plugins :/qfield-plugins-de
 
-Hier finden Sie die Handbücher zu den GBD Plugins für QField.
+Hier finden Sie die veröffentlichten Handbücher zu den GBD Plugins für QField. Die Quellen werden in den jeweiligen Plugin-Repositories unter `docs/` gepflegt.
 
-| Plugin | Sprache |
-| --- | --- |
-| [GeoServices](/qfield-geoservices-de) | Deutsch |
+%toc depth=1
+    /qfield-geoservices-*
+%end
 
-## :/qfield-geoservices-de
+## :/qfield-geoservices-*

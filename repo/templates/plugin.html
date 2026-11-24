@@ -84,8 +84,8 @@
         {% if platform == 'qfield' %}
         <h2>Installation in QField</h2>
         <p>In QField unter Einstellungen &rarr; Plugins die Option „Plugin von URL installieren“ wählen und den folgenden Link verwenden.</p>
-        <label for="install-url">Download-Link</label>
-        <input id="install-url" class="form-control" type="text" readonly value="{{ url_for(plugin.download_endpoint, filename=plugin.file_name, _external=True) }}">
+        <h2><label for="install-url">Download-Link</label></h2>
+        <input style="margin-top: 10px;" id="install-url" class="form-control" type="text" readonly value="{{ url_for(plugin.download_endpoint, filename=plugin.file_name, _external=True) }}">
         {% if not plugin.public %}
         <p class="upload-hint">Dieses Plugin ist privat. Der Download benötigt eine berechtigte Anmeldung. Falls QField diese nicht unterstützt, das ZIP mit einem berechtigten Konto im Browser herunterladen und manuell übertragen.</p>
         {% endif %}

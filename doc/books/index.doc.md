@@ -2,10 +2,10 @@
 
 Hier finden Sie die Handbücher zu den QGIS und QField Plugins von GBD. Jedes Handbuch hat eine eigene Einstiegsseite mit den zugehörigen Kapiteln und Abbildungen.
 
-| Bereich | Handbuch | Sprache |
-| --- | --- | --- |
-| QGIS Plugins | [GBD GeoServices QGIS-Plugin](/qgis-geoservices-de) | Deutsch |
-| QField Plugins | [GBD GeoServices QField-Plugin](/qfield-geoservices-de) | Deutsch |
+| Bereich | Handbücher |
+| --- | --- |
+| [GBD QGIS-Plugins](/qgis-plugins-de) | Erweiterungen für QGIS Desktop. |
+| [GBD QField-Plugins](/qfield-plugins-de) | Erweiterungen für QField. |
 
 Die Suche durchsucht alle veröffentlichten Handbücher. Über die Navigation links wechseln Sie zwischen den Plugins und den einzelnen Kapiteln.
 

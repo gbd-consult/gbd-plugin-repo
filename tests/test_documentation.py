@@ -1,6 +1,6 @@
 """Verify built handbook navigation, assets and Flask integration together."""
 
-import json
+import shutil
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 
@@ -18,10 +18,34 @@ def built_docs(tmp_path_factory):
     sys.path.insert(0, str(doc_root / "vendor"))
     from dog.builder import Builder
 
-    options = json.loads((doc_root / "options.json").read_text())
-    for key in ["docRoots", "extraAssets"]:
-        options[key] = [str(doc_root / value) for value in options[key]]
-    options["pageTemplate"] = str(doc_root / options["pageTemplate"])
+    from doc.doc import load_options
+
+    # Plugin repositories are independent checkouts. Exercise their contract
+    # using small external books rather than storing production manuals here.
+    sources = tmp_path_factory.mktemp("plugin-doc-sources")
+    catalogue = tmp_path_factory.mktemp("documentation-catalogue")
+    for index in (doc_root / "books").rglob("index.doc.md"):
+        if "geoservices" not in index.parent.name:
+            target = catalogue / index.relative_to(doc_root / "books")
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(index, target)
+    for platform in ["qgis", "qfield"]:
+        book = sources / f"{platform}-geoservices-de"
+        book.mkdir()
+        (book / "index.doc.md").write_text(
+            f"# GeoServices :/{platform}-geoservices-de\n\n"
+            f"%toc depth=1\n    /{platform}-geoservices-de/status\n%end\n\n"
+            f"## Status :status\n\n"
+            f"![Example](/test-{platform}.svg)\n"
+        )
+        (book / f"test-{platform}.svg").write_text(
+            '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10">'
+            '<rect width="10" height="10" fill="blue"/></svg>'
+        )
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setenv("PLUGIN_DOCS_PATHS", str(sources))
+        options = load_options()
+    options["docRoots"][0] = str(catalogue)
     output = tmp_path_factory.mktemp("handbooks")
     options["outputDir"] = str(output)
     builder = Builder(options)
@@ -48,21 +72,21 @@ def test_built_docs_are_available_through_the_documentation_menu(
     chapters = html.fromstring(manual.data).xpath(
         '//div[@class="md-local-toc"]//a/@href'
     )
-    assert len(chapters) == 13
+    assert len(chapters) == 1
     assert all(client.get(url).status_code == 200 for url in chapters)
     mobile_manual = client.get("/doc/qfield-geoservices-de/index.html")
     assert mobile_manual.status_code == 200
     mobile_chapters = html.fromstring(mobile_manual.data).xpath(
         '//div[@class="md-local-toc"]//a/@href'
     )
-    assert len(mobile_chapters) == 12
+    assert len(mobile_chapters) == 1
     assert all(client.get(url).status_code == 200 for url in mobile_chapters)
 
 
 def test_every_generated_link_anchor_and_image_resolves(built_docs):
     images = set()
     pages = list(built_docs.rglob("*.html"))
-    assert len(pages) >= 30
+    assert len(pages) == 7
     for page in pages:
         tree = html.fromstring(page.read_bytes())
         base = "/doc/" + page.relative_to(built_docs).as_posix()
@@ -82,7 +106,7 @@ def test_every_generated_link_anchor_and_image_resolves(built_docs):
                 assert unquote(url.fragment) in target_tree.xpath(
                     "//*[@id]/@id"
                 ), target
-    assert len(images) == 12  # Eleven QGIS screenshots and the documentation logo.
+    assert len(images) == 3  # Two external plugin assets and the shared logo.
 
 
 @pytest.mark.parametrize("platform", ["qgis", "qfield"])
@@ -157,3 +181,11 @@ def test_documentation_cannot_serve_source_files_or_escape_build_directory(
         "/doc/content/qgis-geoservices-de/index.doc.md",
     ]:
         assert client.get(url).status_code == 404
+
+
+def test_documentation_rejects_missing_plugin_source_directory(monkeypatch, tmp_path):
+    from doc.doc import load_options
+
+    monkeypatch.setenv("PLUGIN_DOCS_PATHS", str(tmp_path / "missing"))
+    with pytest.raises(ValueError, match="Plugin documentation directory not found"):
+        load_options()

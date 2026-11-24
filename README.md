@@ -10,7 +10,7 @@ Es wird nur die neuste Version eines jeden Plugins behalten. Nutzer:innen müsse
 ## Development without Docker
 To run a development version of the app first clone the repository.
 ```
-git clone https://github.com/gbd-consult/gbd-plugin-repo.git
+git clone git@gitlab.gbd-consult.de:gbd_public/gbd-plugin-repo.git
 cd gbd-plugin-repo
 ```
 Afterwards install the dependencies with pip.
@@ -96,15 +96,12 @@ metadata and reports missing required fields before writing files.
 
 ### Documentation
 
-The **Dokumentation** menu opens the standalone Dog handbooks at `/doc/`,
-organized into QGIS and QField plugins. Build them after editing the sources:
-
-```sh
-python3 doc/doc.py build
-```
-
-Docker builds the documentation automatically. See [doc/README.md](doc/README.md)
-for handbook structure, translations and local preview.
+The **Dokumentation** menu opens the separately built Dog site at `/doc/`.
+Handbooks and images belong in each plugin's `docs/handbuch/` directory and are
+versioned with that plugin. They are not included in the application image.
+Build the site outside Docker and mount the generated HTML read-only, or set
+`DOCUMENTATION_URL` to an externally hosted documentation site.
+See [doc/README.md](doc/README.md) for the build and publishing steps.
 
 ### Tests
 
