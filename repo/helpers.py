@@ -1,10 +1,8 @@
 """Helper functions."""
 import hashlib
 
-from sqlalchemy.exc import OperationalError
-
 from repo import db
-from repo.models import Plugin, User
+from repo.models import User
 
 
 def readline_generator(fp):
@@ -15,14 +13,9 @@ def readline_generator(fp):
         line = fp.readline().decode()
 
 
-def db_is_populated():
-    """Check if our database is already populated."""
-    try:
-        # Inspect the legacy table without joining newly introduced tables.
-        db.session.query(Plugin.id).first()
-        return True
-    except OperationalError:
-        return False
+def su_exists():
+    """Check whether the database contains any superuser."""
+    return db.session.query(User.id).filter_by(superuser=True).first() is not None
 
 
 def create_superuser():

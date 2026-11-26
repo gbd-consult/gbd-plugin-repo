@@ -43,19 +43,16 @@ csrf.exempt(app.view_functions["rpc"])
 
 from repo import auth, maintenance, models, plugins
 
-# on a fresh DB run create_all
-from repo.helpers import create_superuser, db_is_populated
+from repo.helpers import create_superuser, su_exists
 
-populated = db_is_populated()
-# Create additive tables for existing installations as well as fresh databases.
+# Check configured storage paths independently of the database on every startup.
+os.makedirs(app.config["GBD_PLUGIN_PATH"], exist_ok=True)
+os.makedirs(app.config["GBD_ICON_PATH"], exist_ok=True)
+
+# Create missing tables on every startup. Changes to existing tables require
+# schema migrations; create_all() cannot modify their columns or constraints.
 db.create_all()
-if not populated:
-    print("no database found, generating new one")
-    if not os.path.isdir(app.config["GBD_PLUGIN_PATH"]):
-        os.makedirs(app.config["GBD_PLUGIN_PATH"])
-    if not os.path.isdir(app.config["GBD_ICON_PATH"]):
-        os.makedirs(app.config["GBD_ICON_PATH"])
-    db.create_all()
+if not su_exists():
     su = create_superuser()
     db.session.add(su)
     db.session.commit()
