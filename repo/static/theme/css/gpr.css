@@ -5,7 +5,7 @@
 .section-heading h1 { margin-bottom: 0; }
 .section-intro, .upload-hint { margin: 1rem 0 1.5rem; line-height: 1.5; }
 .metadata-text { white-space: pre-line; overflow-wrap: anywhere; line-height: 1.5; }
-.metadata-languages, .documentation-links { display: flex; flex-wrap: wrap; gap: 1rem; }
+.metadata-languages { display: flex; flex-wrap: wrap; gap: 1rem; }
 .metadata-languages [aria-current] { font-weight: bold; text-decoration: underline; }
 .card-body .btn-group { flex-wrap: wrap; gap: .5rem; }
 .card td { overflow-wrap: anywhere; }

@@ -56,9 +56,8 @@ QGIS 3 plugin eligible for QGIS 4, add `qgisMaximumVersion=4.99` to its own
 
 ## QGIS and QField catalogues
 
-The main menu provides **QGIS Plugins**, **QField Plugins**, and
-**Dokumentation**. QGIS keeps its existing `/`, `/plugins.xml`, XML-RPC,
-`/upload`, and download URLs. QField has its own `/qfield` catalogue,
+The main menu provides **QGIS Plugins** and **QField Plugins**. QGIS keeps its
+existing `/`, `/plugins.xml`, XML-RPC, `/upload`, and download URLs. QField has its own `/qfield` catalogue,
 `/qfield/upload` form, download URLs and storage subdirectories. QField
 plugins are never included in the QGIS XML feed.
 
@@ -93,21 +92,3 @@ table. Existing plugins remain QGIS entries. Back up the database and plugin
 files before upgrading. Metadata and translations are imported when a plugin
 package is uploaded. Upload validation distinguishes missing from duplicate
 metadata and reports missing required fields before writing files.
-
-### Documentation
-
-The **Dokumentation** menu opens the separately built Dog site at `/doc/`.
-Handbooks and images belong in each plugin's `docs/handbuch/` directory and are
-versioned with that plugin. They are not included in the application image.
-The ready-to-serve HTML for both GeoServices handbooks is tracked in
-`doc/html/doc/` and mounted read-only by the default Compose configuration.
-Rebuild and commit that output after updating handbook sources, or set
-`DOCUMENTATION_URL` to an externally hosted documentation site.
-See [doc/README.md](doc/README.md) for the build and publishing steps.
-
-### Tests
-
-```sh
-pip install -r requirements-dev.txt
-python -m pytest -q
-```

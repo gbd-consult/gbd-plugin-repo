@@ -5,10 +5,7 @@ services:
     container_name: pluginrepo
     ports:
       - 8234:4567
-    environment:
-      DOCUMENTATION_PATH: /documentation
     volumes:
       - plugin_data:/data
-      - ./doc/html/doc:/documentation:ro
 volumes:
   plugin_data:

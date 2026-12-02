@@ -4,8 +4,6 @@
 **/*.pyc
 .DS_Store
 data
-doc
-tests
 .env
 docker-compose.yml
 pluginrepo.tar
