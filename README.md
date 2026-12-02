@@ -99,7 +99,9 @@ metadata and reports missing required fields before writing files.
 The **Dokumentation** menu opens the separately built Dog site at `/doc/`.
 Handbooks and images belong in each plugin's `docs/handbuch/` directory and are
 versioned with that plugin. They are not included in the application image.
-Build the site outside Docker and mount the generated HTML read-only, or set
+The ready-to-serve HTML for both GeoServices handbooks is tracked in
+`doc/html/doc/` and mounted read-only by the default Compose configuration.
+Rebuild and commit that output after updating handbook sources, or set
 `DOCUMENTATION_URL` to an externally hosted documentation site.
 See [doc/README.md](doc/README.md) for the build and publishing steps.
 

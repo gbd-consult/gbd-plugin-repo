@@ -5,5 +5,4 @@ __pycache__
 docker-compose.yml
 pluginrepo.tar
 data/
-doc/html
 .DS_Store

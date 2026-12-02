@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="de" data-static="/doc/_static">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dokumentation - QGIS und QField Plugins</title>
+    <link rel="stylesheet" href="/doc/_static/theme.css">
+    <script src="/doc/_static/_dog.js"></script>
+    <script src="/doc/_static/theme.js"></script>
+</head>
+
+<body>
+    <header class="repository-header">
+        <a class="repository-brand" href="/">
+            <img src="/doc/_static/gbd-consult-logo.svg" alt="GBD">
+            <span>Plugin Repository</span>
+        </a>
+        <nav aria-label="Hauptnavigation">
+            <a href="/">QGIS Plugins</a>
+            <a href="/qfield">QField Plugins</a>
+            <a href="/documentation" aria-current="page">Dokumentation</a>
+        </nav>
+    </header>
+    <button type="button" id="sidebar_toggle" aria-label="Navigation ein-/ausblenden" aria-controls="handbook-navigation" aria-expanded="false"></button>
+
+    <aside id="handbook-navigation" aria-label="Handbücher und Kapitel">
+        <div id="sidebar">
+            <a id="sidebar_header" href="/doc/index.html">
+                    <span id="sidebar_logo">
+                        <img src="/doc/_static/gbd-consult-logo.svg" alt="Geoinformatikbüro Dassau GmbH">
+                    </span>
+                <span id="sidebar_header_title">Dokumentation</span>
+                <span id="sidebar_header_subtitle">QGIS und QField Plugins</span>
+            </a>
+            <div id="sidebar_content">
+                <div id="sidebar_toc"></div>
+            </div>
+            <div id="sidebar_footer">
+                &copy; Geoinformatikbüro Dassau GmbH 2006-2026
+            </div>
+        </div>
+    </aside>
+
+    <main>
+        <nav>
+            <div id="nav_breadcrumbs">
+                        <span><a href="/doc/qfield-plugins-de/index.html">GBD QField-Plugins</a></span>
+                        <span>&raquo;</span>
+                        <span><a href="/doc/qfield-geoservices-de/index.html">GeoServices</a></span>
+                        <span>&raquo;</span>
+                        <span>Trefferliste, Details und Kartenansicht</span>
+            </div>
+            <div id="nav_flex"></div>
+            <div id="search">
+                <div id="search_box">
+                    <input type="search" autocomplete="off" aria-label="Suche">
+                    <button type="button" aria-label="Suche zurücksetzen"></button>
+                </div>
+                <div id="search_results"></div>
+            </div>
+        </nav>
+        <section id="" data-sid="/qfield-geoservices-de/treffer">
+<h1 data-url="/doc/qfield-geoservices-de/treffer/index.html">Trefferliste, Details und Kartenansicht</h1>
+<p>Nach einer Suche zeigt das Plugin die vom Dienst gemeldete Trefferzahl und die Anzahl der aktuell angezeigten Ergebnisse. Bei einer Text- oder Adresssuche werden bis zu 20 Treffer je Seite angefordert.</p>
+<h3 id="einen-treffer-oeffnen" data-url="/doc/qfield-geoservices-de/treffer/index.html#einen-treffer-oeffnen">Einen Treffer öffnen</h3>
+<p>Tippen Sie auf einen Eintrag in der Trefferliste. Das Plugin richtet den Kartenausschnitt auf den Treffer aus und versucht, dessen Geometrie hervorzuheben. Die Hervorhebung hängt von den in Ihrer QField-Ausführung verfügbaren Kartenfunktionen ab.</p>
+<p>Zu jedem Treffer werden Name, gegebenenfalls weitere Angaben, der Geometrietyp und eine vorhandene Kennung angezeigt. Mit <strong>Details</strong> blenden Sie die gelieferten Objektattribute ein; <strong>Details ausblenden</strong> klappt sie wieder zu.</p>
+<h3 id="markierungen-auf-der-karte" data-url="/doc/qfield-geoservices-de/treffer/index.html#markierungen-auf-der-karte">Markierungen auf der Karte</h3>
+<p>Das Plugin stellt die Ergebnisse nach Möglichkeit als temporäre Punktmarkierungen auf der Karte dar. Bei flächigen oder linienförmigen Treffern dient die Mitte des jeweiligen Trefferbereichs als Position der Markierung. Die Markierung ist daher nicht mit der vollständigen Objektgeometrie gleichzusetzen.</p>
+<p>Wenn die Karteninteraktion in Ihrer QField-Ausführung verfügbar ist, öffnet ein Tippen auf eine Trefferposition den zugehörigen Listeneintrag. Überlappende Treffer prüfen Sie am besten über die Liste.</p>
+<h3 id="zwischen-ergebnisseiten-wechseln" data-url="/doc/qfield-geoservices-de/treffer/index.html#zwischen-ergebnisseiten-wechseln">Zwischen Ergebnisseiten wechseln</h3>
+<p>Mit <strong>Weiter</strong> und <strong>Zurück</strong> wechseln Sie bei Text- und Adresssuchen zwischen den verfügbaren Ergebnisseiten. Die Seitenanzeige nennt die aktuelle Seite. Die Schaltflächen sind während einer laufenden Anfrage beziehungsweise am Anfang oder Ende der Ergebnisliste deaktiviert.</p>
+<p>Eine neue Suche oder <strong>Leeren</strong> ersetzt beziehungsweise entfernt die bisherige Ergebnisdarstellung.</p>
+</section>
+
+        <footer id="page_nav">
+            <a class="nav_link" id="nav_arrow_prev"><span class="nav_icon"></span><span class="nav_title"></span></a>
+            <a class="nav_link" id="nav_arrow_next"><span class="nav_title"></span><span class="nav_icon"></span></a>
+        </footer>
+    </main>
+</body>
+</html>

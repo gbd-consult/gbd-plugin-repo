@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="de" data-static="/doc/_static">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dokumentation - QGIS und QField Plugins</title>
+    <link rel="stylesheet" href="/doc/_static/theme.css">
+    <script src="/doc/_static/_dog.js"></script>
+    <script src="/doc/_static/theme.js"></script>
+</head>
+
+<body>
+    <header class="repository-header">
+        <a class="repository-brand" href="/">
+            <img src="/doc/_static/gbd-consult-logo.svg" alt="GBD">
+            <span>Plugin Repository</span>
+        </a>
+        <nav aria-label="Hauptnavigation">
+            <a href="/">QGIS Plugins</a>
+            <a href="/qfield">QField Plugins</a>
+            <a href="/documentation" aria-current="page">Dokumentation</a>
+        </nav>
+    </header>
+    <button type="button" id="sidebar_toggle" aria-label="Navigation ein-/ausblenden" aria-controls="handbook-navigation" aria-expanded="false"></button>
+
+    <aside id="handbook-navigation" aria-label="Handbücher und Kapitel">
+        <div id="sidebar">
+            <a id="sidebar_header" href="/doc/index.html">
+                    <span id="sidebar_logo">
+                        <img src="/doc/_static/gbd-consult-logo.svg" alt="Geoinformatikbüro Dassau GmbH">
+                    </span>
+                <span id="sidebar_header_title">Dokumentation</span>
+                <span id="sidebar_header_subtitle">QGIS und QField Plugins</span>
+            </a>
+            <div id="sidebar_content">
+                <div id="sidebar_toc"></div>
+            </div>
+            <div id="sidebar_footer">
+                &copy; Geoinformatikbüro Dassau GmbH 2006-2026
+            </div>
+        </div>
+    </aside>
+
+    <main>
+        <nav>
+            <div id="nav_breadcrumbs">
+                        <span><a href="/doc/qfield-plugins-de/index.html">GBD QField-Plugins</a></span>
+                        <span>&raquo;</span>
+                        <span><a href="/doc/qfield-geoservices-de/index.html">GeoServices</a></span>
+                        <span>&raquo;</span>
+                        <span>Hintergrundkarten hinzufügen</span>
+            </div>
+            <div id="nav_flex"></div>
+            <div id="search">
+                <div id="search_box">
+                    <input type="search" autocomplete="off" aria-label="Suche">
+                    <button type="button" aria-label="Suche zurücksetzen"></button>
+                </div>
+                <div id="search_results"></div>
+            </div>
+        </nav>
+        <section id="" data-sid="/qfield-geoservices-de/karten">
+<h1 data-url="/doc/qfield-geoservices-de/karten/index.html">Hintergrundkarten hinzufügen</h1>
+<p>Im Register <strong>Karten</strong> wählen Sie die Hintergrundkarte für die aktuelle Sitzung.</p>
+<h3 id="stil-und-bildformat" data-url="/doc/qfield-geoservices-de/karten/index.html#stil-und-bildformat">Stil und Bildformat</h3>
+<p>Das Feld <strong>Stil</strong> enthält die vom Dienst angebotenen Varianten. Die Bezeichnungen können beispielsweise Farbschema und Detailumfang kombinieren, etwa <strong>Standard — Maximum</strong> oder <strong>Dunkel — Minimum</strong>. Es werden nur tatsächlich vom Dienst gelieferte Stile angeboten.</p>
+<p>Unter <strong>Bildformat</strong> wählen Sie eines der verfügbaren Formate. Je nach Dienst können beispielsweise PNG, JPEG oder WebP angeboten werden.</p>
+<h3 id="karte-hinzufuegen" data-url="/doc/qfield-geoservices-de/karten/index.html#karte-hinzufuegen">Karte hinzufügen</h3>
+<ol>
+<li>Stellen Sie sicher, dass unter <strong>Einstellungen</strong> ein API-Schlüssel gespeichert wurde.</li>
+<li>Öffnen Sie <strong>Karten</strong> und wählen Sie <strong>Aktualisieren</strong>, falls noch keine Stile geladen wurden.</li>
+<li>Wählen Sie einen <strong>Stil</strong> und ein <strong>Bildformat</strong>.</li>
+<li>Lassen Sie <strong>Aktive GBD-Hintergrundkarte ersetzen</strong> eingeschaltet, wenn die bisher über dieses Plugin hinzugefügte Karte ausgetauscht werden soll.</li>
+<li>Tippen Sie auf <strong>Zur Karte hinzufügen</strong>.</li>
+
+</ol>
+<p>Die Erfolgsmeldung bestätigt, dass die Hintergrundkarte für diese QField-Sitzung hinzugefügt wurde. Wenn der Dienst eine Abdeckung liefert, richtet das Plugin den Kartenausschnitt darauf aus.</p>
+<p>Die neue Hintergrundkarte wird in dieser Fassung oben in die Kartenansicht eingefügt. Dadurch kann sie andere Projektlayer überdecken. Das Plugin fügt sie nicht als dauerhaft gespeicherte Ebene zum Projekt hinzu.</p>
+<p>Wenn bereits eine GBD-Hintergrundkarte aktiv und die Ersetzungsoption ausgeschaltet ist, fügt das Plugin keine zweite hinzu und zeigt eine entsprechende Meldung.</p>
+<h3 id="zur-abdeckung-zurueckkehren" data-url="/doc/qfield-geoservices-de/karten/index.html#zur-abdeckung-zurueckkehren">Zur Abdeckung zurückkehren</h3>
+<p>Mit <strong>Auf Service-Abdeckung zoomen</strong> richten Sie die Kartenansicht erneut auf das vom Dienst gemeldete Gebiet aus. <strong>Aktualisieren</strong> lädt Kartenstile, Bildformate, Kategorien und Statusinformationen neu.</p>
+</section>
+
+        <footer id="page_nav">
+            <a class="nav_link" id="nav_arrow_prev"><span class="nav_icon"></span><span class="nav_title"></span></a>
+            <a class="nav_link" id="nav_arrow_next"><span class="nav_title"></span><span class="nav_icon"></span></a>
+        </footer>
+    </main>
+</body>
+</html>

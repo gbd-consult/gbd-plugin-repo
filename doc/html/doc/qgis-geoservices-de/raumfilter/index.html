@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="de" data-static="/doc/_static">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dokumentation - QGIS und QField Plugins</title>
+    <link rel="stylesheet" href="/doc/_static/theme.css">
+    <script src="/doc/_static/_dog.js"></script>
+    <script src="/doc/_static/theme.js"></script>
+</head>
+
+<body>
+    <header class="repository-header">
+        <a class="repository-brand" href="/">
+            <img src="/doc/_static/gbd-consult-logo.svg" alt="GBD">
+            <span>Plugin Repository</span>
+        </a>
+        <nav aria-label="Hauptnavigation">
+            <a href="/">QGIS Plugins</a>
+            <a href="/qfield">QField Plugins</a>
+            <a href="/documentation" aria-current="page">Dokumentation</a>
+        </nav>
+    </header>
+    <button type="button" id="sidebar_toggle" aria-label="Navigation ein-/ausblenden" aria-controls="handbook-navigation" aria-expanded="false"></button>
+
+    <aside id="handbook-navigation" aria-label="Handbücher und Kapitel">
+        <div id="sidebar">
+            <a id="sidebar_header" href="/doc/index.html">
+                    <span id="sidebar_logo">
+                        <img src="/doc/_static/gbd-consult-logo.svg" alt="Geoinformatikbüro Dassau GmbH">
+                    </span>
+                <span id="sidebar_header_title">Dokumentation</span>
+                <span id="sidebar_header_subtitle">QGIS und QField Plugins</span>
+            </a>
+            <div id="sidebar_content">
+                <div id="sidebar_toc"></div>
+            </div>
+            <div id="sidebar_footer">
+                &copy; Geoinformatikbüro Dassau GmbH 2006-2026
+            </div>
+        </div>
+    </aside>
+
+    <main>
+        <nav>
+            <div id="nav_breadcrumbs">
+                        <span><a href="/doc/qgis-plugins-de/index.html">GBD QGIS-Plugins</a></span>
+                        <span>&raquo;</span>
+                        <span><a href="/doc/qgis-geoservices-de/index.html">GeoServices</a></span>
+                        <span>&raquo;</span>
+                        <span>Räumliche Suchfilter</span>
+            </div>
+            <div id="nav_flex"></div>
+            <div id="search">
+                <div id="search_box">
+                    <input type="search" autocomplete="off" aria-label="Suche">
+                    <button type="button" aria-label="Suche zurücksetzen"></button>
+                </div>
+                <div id="search_results"></div>
+            </div>
+        </nav>
+        <section id="" data-sid="/qgis-geoservices-de/raumfilter">
+<h1 data-url="/doc/qgis-geoservices-de/raumfilter/index.html">Räumliche Suchfilter</h1>
+<p>Die Suchmodi können mit räumlichen Filtern kombiniert werden.</p>
+<h3 id="nur-im-aktuellen-kartenausschnitt" data-url="/doc/qgis-geoservices-de/raumfilter/index.html#nur-im-aktuellen-kartenausschnitt">Nur im aktuellen Kartenausschnitt</h3>
+<p>Diese Option beschränkt die Anfrage auf den aktuell sichtbaren Bereich der QGIS-Karte. Sie ist hilfreich, wenn ein häufig vorkommender Name nur in der näheren Umgebung gesucht werden soll.</p>
+<h3 id="ausgewaehlte-objekte-als-suchgebiet-verwenden" data-url="/doc/qgis-geoservices-de/raumfilter/index.html#ausgewaehlte-objekte-als-suchgebiet-verwenden">Ausgewählte Objekte als Suchgebiet verwenden</h3>
+<p>Diese Option verwendet ausgewählte Polygonobjekte des aktiven Vektorlayers als Suchgebiet. Vor dem Start müssen ein geeigneter Layer aktiv und mindestens ein Polygon ausgewählt sein.</p>
+<p>Sobald diese Option aktiviert wird, wird <strong>Nur im aktuellen Kartenausschnitt</strong> automatisch deaktiviert. Beide Einschränkungen werden nicht gleichzeitig verwendet.</p>
+<h3 id="auswahlflaeche-vollstaendig-innerhalb" data-url="/doc/qgis-geoservices-de/raumfilter/index.html#auswahlflaeche-vollstaendig-innerhalb">Auswahlfläche: vollständig innerhalb</h3>
+<p>Ist diese Option aktiviert, werden nur Treffer berücksichtigt, die vollständig innerhalb der gewählten Polygonfläche liegen. Ohne diese strenge Einschränkung können je nach Suchdienst auch räumlich schneidende Ergebnisse berücksichtigt werden.</p>
+</section>
+
+        <footer id="page_nav">
+            <a class="nav_link" id="nav_arrow_prev"><span class="nav_icon"></span><span class="nav_title"></span></a>
+            <a class="nav_link" id="nav_arrow_next"><span class="nav_title"></span><span class="nav_icon"></span></a>
+        </footer>
+    </main>
+</body>
+</html>

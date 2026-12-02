@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="de" data-static="/doc/_static">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dokumentation - QGIS und QField Plugins</title>
+    <link rel="stylesheet" href="/doc/_static/theme.css">
+    <script src="/doc/_static/_dog.js"></script>
+    <script src="/doc/_static/theme.js"></script>
+</head>
+
+<body>
+    <header class="repository-header">
+        <a class="repository-brand" href="/">
+            <img src="/doc/_static/gbd-consult-logo.svg" alt="GBD">
+            <span>Plugin Repository</span>
+        </a>
+        <nav aria-label="Hauptnavigation">
+            <a href="/">QGIS Plugins</a>
+            <a href="/qfield">QField Plugins</a>
+            <a href="/documentation" aria-current="page">Dokumentation</a>
+        </nav>
+    </header>
+    <button type="button" id="sidebar_toggle" aria-label="Navigation ein-/ausblenden" aria-controls="handbook-navigation" aria-expanded="false"></button>
+
+    <aside id="handbook-navigation" aria-label="Handbücher und Kapitel">
+        <div id="sidebar">
+            <a id="sidebar_header" href="/doc/index.html">
+                    <span id="sidebar_logo">
+                        <img src="/doc/_static/gbd-consult-logo.svg" alt="Geoinformatikbüro Dassau GmbH">
+                    </span>
+                <span id="sidebar_header_title">Dokumentation</span>
+                <span id="sidebar_header_subtitle">QGIS und QField Plugins</span>
+            </a>
+            <div id="sidebar_content">
+                <div id="sidebar_toc"></div>
+            </div>
+            <div id="sidebar_footer">
+                &copy; Geoinformatikbüro Dassau GmbH 2006-2026
+            </div>
+        </div>
+    </aside>
+
+    <main>
+        <nav>
+            <div id="nav_breadcrumbs">
+                        <span><a href="/doc/qfield-plugins-de/index.html">GBD QField-Plugins</a></span>
+                        <span>&raquo;</span>
+                        <span><a href="/doc/qfield-geoservices-de/index.html">GeoServices</a></span>
+                        <span>&raquo;</span>
+                        <span>Nach Orten und Adressen suchen</span>
+            </div>
+            <div id="nav_flex"></div>
+            <div id="search">
+                <div id="search_box">
+                    <input type="search" autocomplete="off" aria-label="Suche">
+                    <button type="button" aria-label="Suche zurücksetzen"></button>
+                </div>
+                <div id="search_results"></div>
+            </div>
+        </nav>
+        <section id="" data-sid="/qfield-geoservices-de/suche">
+<h1 data-url="/doc/qfield-geoservices-de/suche/index.html">Nach Orten und Adressen suchen</h1>
+<p>Im Register <strong>Suche</strong> befindet sich der Bereich <strong>Orte finden</strong>. Über das Auswahlfeld wechseln Sie zwischen <strong>Name</strong>, <strong>Adresse</strong> und <strong>Freitext</strong>.</p>
+<h3 id="name" data-url="/doc/qfield-geoservices-de/suche/index.html#name">Name</h3>
+<p>Geben Sie den Namen eines Ortes oder Objekts ein, beispielsweise <code>Rathaus</code>. Wählen Sie bei Bedarf zusätzlich eine Kategorie und tippen Sie auf <strong>Suche</strong>. Im Suchtextfeld können Sie die Suche auch mit der Eingabetaste starten.</p>
+<h3 id="adresse" data-url="/doc/qfield-geoservices-de/suche/index.html#adresse">Adresse</h3>
+<p>Im Modus <strong>Adresse</strong> erscheinen getrennte Eingabefelder:</p>
+<ul>
+<li><strong>Straße</strong> und <strong>Hausnummer</strong> sind erforderlich.</li>
+<li><strong>Postleitzahl (optional)</strong> und <strong>Ort (optional)</strong> grenzen die Suche weiter ein.</li>
+
+</ul>
+<p>Tragen Sie die Adresse ein und tippen Sie auf <strong>Suche</strong>. Fehlen Straße oder Hausnummer, zeigt das Plugin eine entsprechende Meldung.</p>
+<h3 id="freitext" data-url="/doc/qfield-geoservices-de/suche/index.html#freitext">Freitext</h3>
+<p>Im Modus <strong>Freitext</strong> können Sie Namen, Kategorien und Ortsangaben kombinieren, zum Beispiel <code>Café nahe Rathaus Kiel</code>. Ob und welche Treffer gefunden werden, hängt von den Daten und der Verarbeitung des verbundenen Dienstes ab.</p>
+<p>Wenn der Dienst eine Interpretation des Suchausdrucks zurückliefert, wird diese unter <strong>Interpretiert als</strong> angezeigt.</p>
+<h3 id="kategorien-verwenden" data-url="/doc/qfield-geoservices-de/suche/index.html#kategorien-verwenden">Kategorien verwenden</h3>
+<p>Mit <strong>Kategorien filtern…</strong> begrenzen Sie die Liste der Kategorien. Wählen Sie anschließend die gewünschte Kategorie im Auswahlfeld <strong>Kategorie</strong>. <strong>Alle Kategorien</strong> hebt diese Einschränkung auf.</p>
+<p>In den Modi <strong>Name</strong> und <strong>Freitext</strong> ist auch eine Suche ohne Suchtext möglich, wenn eine Kategorie ausgewählt wurde. Die Adresssuche verwendet dagegen ihre getrennten Adressfelder.</p>
+<h3 id="eingaben-und-treffer-leeren" data-url="/doc/qfield-geoservices-de/suche/index.html#eingaben-und-treffer-leeren">Eingaben und Treffer leeren</h3>
+<p><strong>Leeren</strong> entfernt die Text- und Adressfelder, die Trefferliste, die Interpretation und die temporären Suchmarkierungen auf der Karte. Die gewählte Kategorie und die zusätzlichen Suchoptionen werden dabei nicht automatisch zurückgesetzt. Prüfen Sie diese vor einer neuen Suche.</p>
+</section>
+
+        <footer id="page_nav">
+            <a class="nav_link" id="nav_arrow_prev"><span class="nav_icon"></span><span class="nav_title"></span></a>
+            <a class="nav_link" id="nav_arrow_next"><span class="nav_title"></span><span class="nav_icon"></span></a>
+        </footer>
+    </main>
+</body>
+</html>

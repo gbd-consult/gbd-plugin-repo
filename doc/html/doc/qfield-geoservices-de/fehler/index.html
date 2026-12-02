@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="de" data-static="/doc/_static">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dokumentation - QGIS und QField Plugins</title>
+    <link rel="stylesheet" href="/doc/_static/theme.css">
+    <script src="/doc/_static/_dog.js"></script>
+    <script src="/doc/_static/theme.js"></script>
+</head>
+
+<body>
+    <header class="repository-header">
+        <a class="repository-brand" href="/">
+            <img src="/doc/_static/gbd-consult-logo.svg" alt="GBD">
+            <span>Plugin Repository</span>
+        </a>
+        <nav aria-label="Hauptnavigation">
+            <a href="/">QGIS Plugins</a>
+            <a href="/qfield">QField Plugins</a>
+            <a href="/documentation" aria-current="page">Dokumentation</a>
+        </nav>
+    </header>
+    <button type="button" id="sidebar_toggle" aria-label="Navigation ein-/ausblenden" aria-controls="handbook-navigation" aria-expanded="false"></button>
+
+    <aside id="handbook-navigation" aria-label="Handbücher und Kapitel">
+        <div id="sidebar">
+            <a id="sidebar_header" href="/doc/index.html">
+                    <span id="sidebar_logo">
+                        <img src="/doc/_static/gbd-consult-logo.svg" alt="Geoinformatikbüro Dassau GmbH">
+                    </span>
+                <span id="sidebar_header_title">Dokumentation</span>
+                <span id="sidebar_header_subtitle">QGIS und QField Plugins</span>
+            </a>
+            <div id="sidebar_content">
+                <div id="sidebar_toc"></div>
+            </div>
+            <div id="sidebar_footer">
+                &copy; Geoinformatikbüro Dassau GmbH 2006-2026
+            </div>
+        </div>
+    </aside>
+
+    <main>
+        <nav>
+            <div id="nav_breadcrumbs">
+                        <span><a href="/doc/qfield-plugins-de/index.html">GBD QField-Plugins</a></span>
+                        <span>&raquo;</span>
+                        <span><a href="/doc/qfield-geoservices-de/index.html">GeoServices</a></span>
+                        <span>&raquo;</span>
+                        <span>Fehler einordnen</span>
+            </div>
+            <div id="nav_flex"></div>
+            <div id="search">
+                <div id="search_box">
+                    <input type="search" autocomplete="off" aria-label="Suche">
+                    <button type="button" aria-label="Suche zurücksetzen"></button>
+                </div>
+                <div id="search_results"></div>
+            </div>
+        </nav>
+        <section id="" data-sid="/qfield-geoservices-de/fehler">
+<h1 data-url="/doc/qfield-geoservices-de/fehler/index.html">Fehler einordnen</h1>
+<h3 id="zur-karte-hinzufuegen-ist-nicht-verfuegbar" data-url="/doc/qfield-geoservices-de/fehler/index.html#zur-karte-hinzufuegen-ist-nicht-verfuegbar">Zur Karte hinzufügen ist nicht verfügbar</h3>
+<p>Prüfen Sie, ob ein API-Schlüssel gespeichert wurde und ob ein Kartenstil und Bildformat gewählt werden können. Laden Sie die Daten mit <strong>Aktualisieren</strong> neu. Auch während des Ladens ist die Schaltfläche deaktiviert.</p>
+<h3 id="eine-gbd-hintergrundkarte-ist-bereits-aktiv" data-url="/doc/qfield-geoservices-de/fehler/index.html#eine-gbd-hintergrundkarte-ist-bereits-aktiv">Eine GBD-Hintergrundkarte ist bereits aktiv</h3>
+<p>Aktivieren Sie <strong>Aktive GBD-Hintergrundkarte ersetzen</strong>, wenn Sie eine andere Variante über die aktuelle Hintergrundkarte des Plugins laden möchten.</p>
+<h3 id="authentifizierung-fehlgeschlagen" data-url="/doc/qfield-geoservices-de/fehler/index.html#authentifizierung-fehlgeschlagen">Authentifizierung fehlgeschlagen</h3>
+<p>Prüfen Sie den Schlüssel unter <strong>Einstellungen</strong> und speichern Sie ihn mit <strong>Speichern und testen</strong>. Ein nicht leerer Schlüssel ist keine Bestätigung dafür, dass der Dienst ihn akzeptiert.</p>
+<h3 id="https-adresse-wird-abgelehnt" data-url="/doc/qfield-geoservices-de/fehler/index.html#https-adresse-wird-abgelehnt">HTTPS-Adresse wird abgelehnt</h3>
+<p>Tragen Sie eine gültige HTTPS-Dienstadresse als <strong>Basis-URL</strong> ein. Verwenden Sie nicht die Adresse einer einzelnen Suchanfrage oder Kachel.</p>
+<h3 id="verbindung-fehlgeschlagen-oder-zeitueberschreitung" data-url="/doc/qfield-geoservices-de/fehler/index.html#verbindung-fehlgeschlagen-oder-zeitueberschreitung">Verbindung fehlgeschlagen oder Zeitüberschreitung</h3>
+<p>Prüfen Sie die Netzwerkverbindung und die gespeicherte Dienstadresse. Versuchen Sie <strong>Erneut testen</strong>. Bei einer unerwarteten Serverantwort kann das Plugin die Daten nicht weiterverarbeiten; prüfen Sie dann die Verfügbarkeit des Dienstes.</p>
+<h3 id="keine-treffer" data-url="/doc/qfield-geoservices-de/fehler/index.html#keine-treffer">Keine Treffer</h3>
+<p>Prüfen Sie die Kategorie und die räumlichen Filter. Versuchen Sie einen allgemeineren Suchbegriff, einen größeren Kartenausschnitt oder eine höhere Unschärfe. Bei Adressen müssen Straße und Hausnummer ausgefüllt sein.</p>
+<h3 id="ausgewaehlte-flaeche-kann-nicht-verwendet-werden" data-url="/doc/qfield-geoservices-de/fehler/index.html#ausgewaehlte-flaeche-kann-nicht-verwendet-werden">Ausgewählte Fläche kann nicht verwendet werden</h3>
+<p>Prüfen Sie die aktive Vektorebene und die Auswahl von Polygonobjekten. Wenn Ihre QField-Ausführung die Auswahl nicht bereitstellt, verwenden Sie <strong>Nur im aktuellen Kartenausschnitt</strong>.</p>
+<h3 id="treffer-oder-hintergrundkarte-werden-nicht-dargestellt" data-url="/doc/qfield-geoservices-de/fehler/index.html#treffer-oder-hintergrundkarte-werden-nicht-dargestellt">Treffer oder Hintergrundkarte werden nicht dargestellt</h3>
+<p>Die Kartenfunktionen hängen von der verwendeten QField-Ausführung ab. Prüfen Sie zunächst die Rückmeldung im Bedienfeld. Eine erfolgreiche Suchanfrage und die Darstellung ihrer temporären Markierungen sind getrennte Schritte; nutzen Sie die Trefferliste zur Prüfung der gelieferten Ergebnisse.</p>
+<p>Wenn eine Hintergrundkarte andere Projektlayer verdeckt, beachten Sie, dass diese Fassung sie oben in die laufende Kartenansicht einfügt. Für eine dauerhaft festgelegte Layer-Reihenfolge bereiten Sie die Hintergrundkarte im QGIS-Projekt vor.</p>
+</section>
+
+        <footer id="page_nav">
+            <a class="nav_link" id="nav_arrow_prev"><span class="nav_icon"></span><span class="nav_title"></span></a>
+            <a class="nav_link" id="nav_arrow_next"><span class="nav_title"></span><span class="nav_icon"></span></a>
+        </footer>
+    </main>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="de" data-static="/doc/_static">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dokumentation - QGIS und QField Plugins</title>
+    <link rel="stylesheet" href="/doc/_static/theme.css">
+    <script src="/doc/_static/_dog.js"></script>
+    <script src="/doc/_static/theme.js"></script>
+</head>
+
+<body>
+    <header class="repository-header">
+        <a class="repository-brand" href="/">
+            <img src="/doc/_static/gbd-consult-logo.svg" alt="GBD">
+            <span>Plugin Repository</span>
+        </a>
+        <nav aria-label="Hauptnavigation">
+            <a href="/">QGIS Plugins</a>
+            <a href="/qfield">QField Plugins</a>
+            <a href="/documentation" aria-current="page">Dokumentation</a>
+        </nav>
+    </header>
+    <button type="button" id="sidebar_toggle" aria-label="Navigation ein-/ausblenden" aria-controls="handbook-navigation" aria-expanded="false"></button>
+
+    <aside id="handbook-navigation" aria-label="Handbücher und Kapitel">
+        <div id="sidebar">
+            <a id="sidebar_header" href="/doc/index.html">
+                    <span id="sidebar_logo">
+                        <img src="/doc/_static/gbd-consult-logo.svg" alt="Geoinformatikbüro Dassau GmbH">
+                    </span>
+                <span id="sidebar_header_title">Dokumentation</span>
+                <span id="sidebar_header_subtitle">QGIS und QField Plugins</span>
+            </a>
+            <div id="sidebar_content">
+                <div id="sidebar_toc"></div>
+            </div>
+            <div id="sidebar_footer">
+                &copy; Geoinformatikbüro Dassau GmbH 2006-2026
+            </div>
+        </div>
+    </aside>
+
+    <main>
+        <nav>
+            <div id="nav_breadcrumbs">
+                        <span><a href="/doc/qgis-plugins-de/index.html">GBD QGIS-Plugins</a></span>
+                        <span>&raquo;</span>
+                        <span><a href="/doc/qgis-geoservices-de/index.html">GeoServices</a></span>
+                        <span>&raquo;</span>
+                        <span>Sortierung und Unschärfe</span>
+            </div>
+            <div id="nav_flex"></div>
+            <div id="search">
+                <div id="search_box">
+                    <input type="search" autocomplete="off" aria-label="Suche">
+                    <button type="button" aria-label="Suche zurücksetzen"></button>
+                </div>
+                <div id="search_results"></div>
+            </div>
+        </nav>
+        <section id="" data-sid="/qgis-geoservices-de/sortierung">
+<h1 data-url="/doc/qgis-geoservices-de/sortierung/index.html">Sortierung und Unschärfe</h1>
+<h3 id="sortierung" data-url="/doc/qgis-geoservices-de/sortierung/index.html#sortierung">Sortierung</h3>
+<p>Die Treffer können nach unterschiedlichen Kriterien angefordert werden:</p>
+<ul>
+<li><strong>Relevanz:</strong> passendste Treffer zuerst,</li>
+<li><strong>Entfernung:</strong> räumlich nächste Treffer zuerst,</li>
+<li><strong>Name:</strong> alphabetische Sortierung nach Name,</li>
+<li><strong>Adresse:</strong> Sortierung nach Adressangaben.</li>
+
+</ul>
+<p>Die Entfernungssortierung ist besonders sinnvoll, wenn die Suche einen räumlichen Bezug besitzt, etwa einen Kartenausschnitt oder einen gewählten Punkt.</p>
+<h3 id="unschaerfe" data-url="/doc/qgis-geoservices-de/sortierung/index.html#unschaerfe">Unschärfe</h3>
+<p>Der Regler <strong>Unschärfe</strong> steuert, wie tolerant die Suche gegenüber abweichenden Schreibweisen ist. Ein niedriger Wert bevorzugt exakte Übereinstimmungen. Ein höherer Wert kann Tippfehler und ähnlich geschriebene Begriffe besser berücksichtigen, liefert aber möglicherweise mehr weniger genaue Treffer.</p>
+<p>Empfohlener Ablauf:</p>
+<ol>
+<li>Mit dem Standardwert beginnen.</li>
+<li>Bei zu wenigen Treffern die Unschärfe schrittweise erhöhen.</li>
+<li>Bei zu vielen ungenauen Treffern den Wert reduzieren oder Kategorie und Raumfilter ergänzen.</li>
+
+</ol>
+</section>
+
+        <footer id="page_nav">
+            <a class="nav_link" id="nav_arrow_prev"><span class="nav_icon"></span><span class="nav_title"></span></a>
+            <a class="nav_link" id="nav_arrow_next"><span class="nav_title"></span><span class="nav_icon"></span></a>
+        </footer>
+    </main>
+</body>
+</html>
