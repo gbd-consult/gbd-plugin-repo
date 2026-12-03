@@ -1,6 +1,11 @@
 __pycache__
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
 *.db
 *.pyc/
 docker-compose.yml
 pluginrepo.tar
 data/
+.DS_Store
