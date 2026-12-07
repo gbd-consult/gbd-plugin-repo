@@ -11,3 +11,12 @@
 .card td { overflow-wrap: anywhere; }
 .card .col-md-3 img { max-height: 180px; object-fit: contain; }
 a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid #262626 !important; outline-offset: 3px; }
+.qfield-install { display: flex; align-items: flex-start; gap: 1rem; margin-top: 10px; }
+.qfield-install .form-control { flex: 1 1 auto; min-width: 0; }
+.qfield-install-qr { flex: 0 0 132px; margin: 0; padding: 8px; background: #fff; text-align: center; }
+.qfield-install-qr img { width: 116px; height: 116px; margin: 0 auto; background: #fff; }
+.qfield-install-qr figcaption { margin-top: .35rem; font-size: .75em; line-height: 1.2; }
+@media(max-width: 500px) {
+  .qfield-install { flex-direction: column; }
+  .qfield-install-qr { align-self: center; }
+}

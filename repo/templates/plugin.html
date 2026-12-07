@@ -85,7 +85,15 @@
         <h2>Installation in QField</h2>
         <p>In QField unter Einstellungen &rarr; Plugins die Option „Plugin von URL installieren“ wählen und den folgenden Link verwenden.</p>
         <h2><label for="install-url">Download-Link</label></h2>
-        <input style="margin-top: 10px;" id="install-url" class="form-control" type="text" readonly value="{{ url_for(plugin.download_endpoint, filename=plugin.file_name, _external=True) }}">
+        <div class="qfield-install">
+          <input id="install-url" class="form-control" type="text" readonly value="{{ download_url }}">
+          {% if download_url and install_qr_code %}
+          <figure class="qfield-install-qr">
+            <img src="{{ install_qr_code }}" alt="QR-Code für den QField-Download-Link">
+            <figcaption>In QField scannen</figcaption>
+          </figure>
+          {% endif %}
+        </div>
         {% if not plugin.public %}
         <p class="upload-hint">Dieses Plugin ist privat. Der Download benötigt eine berechtigte Anmeldung. Falls QField diese nicht unterstützt, das ZIP mit einem berechtigten Konto im Browser herunterladen und manuell übertragen.</p>
         {% endif %}

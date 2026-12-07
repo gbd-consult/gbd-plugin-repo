@@ -7,6 +7,7 @@ lxml
 configparser
 gunicorn
 packaging
+qrcode[pil]==8.2
 Flask-XML-RPC-RE
 Werkzeug==3.0.6
 sentry-sdk[flask]==2.13.0
