@@ -71,3 +71,15 @@ def login(client):
 
     return do_login
 
+
+# Startup coordinates workers through a lock file at a fixed path (see
+# repo/__init__.py). Clear any stale lock around each test so a test that
+# boots the app against a fresh database is never blocked by a lock left
+# behind by an earlier test.
+REPO_INIT_LOCK = Path("/tmp/repo_init.lock")
+
+@pytest.fixture(autouse=True)
+def clean_repo_init_lock():
+    REPO_INIT_LOCK.unlink(missing_ok=True)
+    yield
+    REPO_INIT_LOCK.unlink(missing_ok=True)
