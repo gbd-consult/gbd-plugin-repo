@@ -54,3 +54,14 @@ def md5(file):
     while chunk := file.read(8192):
         hash_md5.update(chunk)
     return hash_md5.hexdigest()
+
+
+def try_file_lock(path):
+    """Try to lock the file at the given path and return whether the lock was
+    successfully acquired.
+    """
+    try:
+        with open(path, "x"):
+            return True
+    except FileExistsError:
+        return False
