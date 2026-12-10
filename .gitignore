@@ -9,3 +9,5 @@ docker-compose.yml
 pluginrepo.tar
 data/
 .DS_Store
+.gitlab-ci-local.yml
+.gitlab-ci-local-env

@@ -23,6 +23,12 @@ FLASK_APP=repo FLASK_ENV=development flask run
 ```
 You can now brose to `localhost:5000` and login with the credentials: `admin/admin`.
 
+### Testing:
+```
+pip install -r requirements-dev.txt
+pytests tests
+```
+
 ## Docker
 
 Create a docker-compose.yml from the default.
