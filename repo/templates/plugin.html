@@ -86,7 +86,22 @@
         <p>In QField unter Einstellungen &rarr; Plugins die Option „Plugin von URL installieren“ wählen und den folgenden Link verwenden.</p>
         <h2><label for="install-url">Download-Link</label></h2>
         <div class="qfield-install">
-          <input id="install-url" class="form-control" type="text" readonly value="{{ download_url }}">
+          <div class="qfield-install-link">
+            <div class="input-group flex-nowrap">
+              <input id="install-url" class="form-control" type="text" readonly value="{{ download_url or '' }}">
+              {% if download_url %}
+              <div class="input-group-append">
+                <button id="copy-install-url" type="button" class="btn btn-primary copy-link-button"
+                  aria-label="QField-Installationslink kopieren" title="QField-Installationslink kopieren" hidden>
+                  <i class="bi-clipboard" aria-hidden="true"></i>
+                </button>
+              </div>
+              {% endif %}
+            </div>
+            {% if download_url %}
+            <div id="install-url-status" class="small" role="status" aria-atomic="true"></div>
+            {% endif %}
+          </div>
           {% if download_url and install_qr_code %}
           <figure class="qfield-install-qr">
             <img src="{{ install_qr_code }}" alt="QR-Code für den QField-Download-Link">
@@ -134,7 +149,7 @@
                         <label for="public">public</label>
                       </div>
                     </div>
-
+  
                     {% if user.superuser %}
                       <p>Users with the following roles have <b>read access</b>:</p>
                       <div class="form-group">
@@ -159,4 +174,33 @@
 
     </div>
   </div>
+{% endblock %}
+{% block script %}
+{% if platform == 'qfield' and download_url %}
+<script>
+  (() => {
+    const input = document.getElementById('install-url');
+    const button = document.getElementById('copy-install-url');
+    const status = document.getElementById('install-url-status');
+    let statusTimeout;
+
+    button.addEventListener('click', async () => {
+      clearTimeout(statusTimeout);
+      status.textContent = '';
+      try {
+        await navigator.clipboard.writeText(input.value);
+        status.textContent = 'Link in die Zwischenablage kopiert.';
+        statusTimeout = setTimeout(() => {
+          status.textContent = '';
+        }, 3000);
+      } catch {
+        input.focus();
+        input.select();
+        status.textContent = 'Bitte den markierten Link manuell kopieren.';
+      }
+    });
+    button.hidden = false;
+  })();
+</script>
+{% endif %}
 {% endblock %}
