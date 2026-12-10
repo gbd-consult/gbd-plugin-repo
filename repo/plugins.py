@@ -1,4 +1,5 @@
 """End points for Plugins."""
+import base64
 import io
 from pathlib import Path
 
@@ -15,6 +16,7 @@ from flask import (
 from flask_login import current_user, login_required
 from lxml import etree
 from packaging import version
+import qrcode
 from sqlalchemy import or_
 
 from repo import app, db, rpc_handler
@@ -23,6 +25,18 @@ from repo.rpc import RPCError
 from repo.upload import plugin_upload
 
 plugin_ns = rpc_handler.namespace("plugin")
+
+
+def qr_code_data_uri(value):
+    """Render a value as an in-memory PNG QR code."""
+    code = qrcode.QRCode(box_size=5, border=4)
+    code.add_data(value)
+    code.make(fit=True)
+    image = code.make_image(fill_color="black", back_color="white")
+    output = io.BytesIO()
+    image.save(output, format="PNG")
+    encoded = base64.b64encode(output.getvalue()).decode("ascii")
+    return f"data:image/png;base64,{encoded}"
 
 
 @plugin_ns.register
@@ -166,12 +180,23 @@ def get_plugin(plugin_id):
     roles = Role.query.all()
     if plugin:
         if plugin.has_access(current_user):
+            download_url = None
+            install_qr_code = None
+            if plugin.platform == "qfield" and plugin.file_name:
+                download_url = url_for(
+                    plugin.download_endpoint,
+                    filename=plugin.file_name,
+                    _external=True,
+                )
+                install_qr_code = qr_code_data_uri(download_url)
             return render_template(
                 "plugin.html",
                 plugin=plugin,
                 user=current_user,
                 roles=roles,
                 platform=plugin.platform,
+                download_url=download_url,
+                install_qr_code=install_qr_code,
             )
         else:
             abort(403)
